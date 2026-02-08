@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalima - Connect & Communicate</title>
+    <link rel="icon" type="image/x-icon" href="assets/icons/favicon.ico">
+    <meta name="description"
+        content="Kalima is a secure, fast, and user-friendly chat application designed to connect people around the world.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@^1/index.js"></script>
+
+</head>
+
+<body>
+  <div id="loader" class="loader-overlay">
+    <div class="rain" id="rain"></div>
+    <div class="loader-box">
+      <div class="logo-container">
+        <div class="spinner"></div>
+        <div class="logo">
+          <img src="assets/images/logo.png" alt="Company Logo">
+        </div>
+      </div>
+      <div class="loader-text">Loading... Please wait...</div>
+    </div>
+  </div>
+    <!-- Authentication Screen -->
+    <div id="authScreen" class="auth-screen">
+        <div class="auth-card">
+
+            <div class="logo">
+                <img src="assets/images/logo.png" class="logo-class">
+                <h1>Kalima</h1>
+                <p id="tagline">Connect & Communicate</p>
+            </div>
+            <!-- Login Form -->
+            <div id="loginForm">
+                <div class="input-group">
+                    <label for="loginEmail" id="emailLabel">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="loginEmail" placeholder="your@email.com" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="loginPassword" id="passwordLabel">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required>
+
+                    </div>
+                </div>
+
+
+
+                <button class="btn btn-primary" onclick="handleAuth('login')" id="loginBtn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <span>Sign In</span>
+                </button>
+
+                <div class="divider">OR</div>
+
+                <button class="btn btn-google" onclick="handleGoogleAuth()">
+                    <i class="fab fa-google"></i>
+                    <span id="googleBtn">Continue with Google</span>
+                </button>
+
+                <div class="toggle-auth">
+                    <span id="noAccount">Don't have an account?</span>
+                    <a onclick="toggleAuthMode()" id="signupLink">Sign Up</a>
+                </div>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signupForm" class="hidden">
+                <div class="input-group">
+                    <label for="signupName" id="nameLabel">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="signupName" placeholder="John Doe">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="signupEmail" id="emailLabel2">Email Address</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="signupEmail" placeholder="your@email.com" required>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="signupPassword" id="passwordLabel2">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="signupPassword" placeholder="••••••••" required>
+
+                    </div>
+                </div>
+                <button class="btn btn-primary" onclick="handleAuth('signup')" id="signupBtn">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Create Account</span>
+                </button>
+
+                <div class="divider">OR</div>
+
+                <button class="btn btn-google" onclick="handleGoogleAuth()">
+                    <i class="fab fa-google"></i>
+                    <span id="googleBtn2">Sign up with Google</span>
+                </button>
+
+                <div class="toggle-auth">
+                    <span id="hasAccount">Already have an account?</span>
+                    <a onclick="toggleAuthMode()" id="loginLink">Sign In</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application Interface -->
+    <div id="mainApp" class="main-app hidden">
+        <!-- Header -->
+        <div class="app-header">
+            <div class="header-left">
+                <button class="icon-btn mobile-menu-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <button id="toggleBtn" title="Hide Sidebar">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <img src="assets/images/logo.png" class="logo-class2">
+                <div class="header-logo">Kalima</div>
+            </div>
+            <div class="header-right">
+
+                <button class="icon-btn" onclick="toggleSettings()" title="Settings">
+                    <i class="fas fa-cog"></i>
+                </button>
+                <button class="icon-btn" onclick="toggleTheme()" title="Toggle Theme" id="themeToggleBtn">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                <img src="" alt="User" class="user-avatar" id="headerAvatar" onclick="openProfileModal()">
+                <button class="icon-btn" onclick="logout()" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="app-container">
+            <!-- Sidebar (Contacts & Groups List) -->
+            <div class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchContacts" placeholder="Search contacts..."
+                            onkeyup="searchContacts()">
+                    </div>
+
+                    <!-- Quick Action Buttons -->
+                    <div class="sidebar-quick-actions">
+                        <button class="quick-action-btn" onclick="openAddContactModal()">
+                            <i class="fas fa-user-plus"></i>
+                            <span>Add User</span>
+                        </button>
+                        <button class="quick-action-btn" onclick="openCreateGroupModal()">
+                            <i class="fas fa-users"></i>
+                            <span>Create Group</span>
+                        </button>
+
+                    </div>
+                </div>
+
+                <!-- Sidebar Navigation Tabs -->
+                <div class="sidebar-tabs">
+                    <button class="sidebar-tab active" data-tab="chats">
+                        <i class="fas fa-comments"></i>
+                        <span>Chats</span>
+                    </button>
+
+                </div>
+
+                <!-- Chats Tab Content -->
+                <div class="sidebar-content active" id="chatsTab">
+                    <div class="contacts-list" id="contactsList">
+                        <!-- Contacts and individual chats will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Groups Tab Content -->
+                <div class="sidebar-content" id="groupsTab">
+                    <div class="groups-list" id="groupsList">
+                        <!-- Groups will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Communities Tab Content -->
+                <div class="sidebar-content" id="communitiesTab">
+                    <div class="communities-list" id="communitiesList">
+                        <!-- Communities will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="chat-area">
+                <!-- Empty Chat State -->
+                <div id="emptyChat" class="empty-chat">
+                    <i class="fas fa-comments"></i>
+                    <h2>Welcome to Kalima</h2>
+                    <p>Select a contact, group or community to start chatting</p>
+                </div>
+
+                <!-- Active Chat Interface -->
+                <div id="activeChat" class="hidden">
+                    <div class="chat-header">
+                        <div class="chat-user-info">
+                            <img src="" alt="" class="contact-avatar" id="chatAvatar">
+                            <div>
+                                <div class="chat-user-name" id="chatUserName">User Name</div>
+                                <div class="chat-user-status" id="chatUserStatus">Online</div>
+                            </div>
+                        </div>
+                        <div class="chat-actions">
+                            <button class="icon-btn close-chat-btn" onclick="closeActiveChat()" title="Close Chat">
+                                <i class="fas fa-times"></i>
+                            </button>
+                            <button class="icon-btn" onclick="initiateCall('audio')" title="Audio Call">
+                                <i class="fas fa-phone"></i>
+                            </button>
+                            <button class="icon-btn" onclick="initiateCall('video')" title="Video Call">
+                                <i class="fas fa-video"></i>
+                            </button>
+                            <button class="icon-btn" onclick="openChatInfo()" title="Chat Info">
+                                <i class="fas fa-info-circle"></i>
+                            </button>
+                            <button class="icon-btn" onclick="toggleChatActions()" title="More Actions">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                            <div id="additionalChatActions" class="additional-chat-actions hidden">
+                                <button class="icon-btn" onclick="deleteContactOrLeaveGroup()"
+                                    title="Delete Contact / Leave Group">
+                                    <i class="fas fa-user-times"></i>
+                                </button>
+                                <button class="icon-btn"
+                                    onclick="archiveChat(currentChat.uid || currentChat.groupId, currentChatType)"
+                                    title="Archive Chat">
+                                    <i class="fas fa-archive"></i>
+                                </button>
+                                <button class="icon-btn" onclick="muteChat(currentChat.uid || currentChat.groupId, 24)"
+                                    title="Mute Chat for 24h">
+                                    <i class="fas fa-bell-slash"></i>
+                                </button>
+                                <button class="icon-btn" onclick="pinChat(currentChat.uid || currentChat.groupId)"
+                                    title="Pin Chat">
+                                    <i class="fas fa-thumbtack"></i>
+                                </button>
+                                <button class="icon-btn"
+                                    onclick="clearChatHistory(currentChat.uid || currentChat.groupId, currentChatType)"
+                                    title="Clear Chat History">
+                                    <i class="fas fa-history"></i>
+                                </button>
+                                <button class="icon-btn"
+                                    onclick="exportChat(currentChat.uid || currentChat.groupId, currentChatType)"
+                                    title="Export Chat">
+                                    <i class="fas fa-file-export"></i>
+                                </button>
+                                <button class="icon-btn" onclick="enableDisappearingMessages(60)"
+                                    title="Disappearing Messages (60 min)">
+                                    <i class="fas fa-hourglass-end"></i>
+                                </button>
+                                <button class="icon-btn" onclick="blockUser(currentChat.uid)" title="Block User"
+                                    id="blockUserBtn" style="display: none;">
+                                    <i class="fas fa-ban"></i>
+                                </button>
+                                <button class="icon-btn" onclick="searchMessagesInChatPrompt()" title="Search Messages">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                                <button class="icon-btn" onclick="openChatWallpaperPicker()"
+                                    title="Change Chat Wallpaper">
+                                    <i class="fas fa-image"></i>
+                                    <!--kalima ai -->
+                                    <button class="icon-btn" id="kalima_ai" onclick="kalimaaimod()" title="kalima ai">
+                                        <i class="fa-solid fa-robot"></i>
+                                    </button>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="messages-container" id="messagesContainer">
+                        <!-- Messages will be dynamically loaded here -->
+                    </div>
+
+                    <!-- Chat Input Area -->
+                    <div class="chat-input-container">
+                            <!-- Emoji Picker (web component) -->
+                            <emoji-picker id="emojiPicker"></emoji-picker>
+
+                        <!-- File Preview Container -->
+                        <div id="filePreviewContainer"></div>
+
+                        <div class="chat-input-wrapper">
+                            <!-- Attachment Menu -->
+                            <div class="attachment-menu">
+                                <button class="icon-btn" onclick="toggleAttachmentMenu()" title="Attach">
+                                    <i class="fas fa-paperclip"></i>
+                                </button>
+                                <div class="attachment-options" id="attachmentOptions">
+                                    <button class="attachment-option" onclick="selectFile('image')">
+                                        <i class="fas fa-image"></i>
+                                        <span>Image</span>
+                                    </button>
+                                    <button class="attachment-option" onclick="selectFile('video')">
+                                        <i class="fas fa-video"></i>
+                                        <span>Video</span>
+                                    </button>
+                                    <button class="attachment-option" onclick="selectFile('audio')">
+                                        <i class="fas fa-music"></i>
+                                        <span>Audio File</span>
+                                    </button>
+                                    <button class="attachment-option" onclick="selectFile('document')">
+                                        <i class="fas fa-file"></i>
+                                        <span>Document</span>
+                                    </button>
+                                    <button class="attachment-option" onclick="sendLocation()"
+                                        title="Live Location Sharing">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Location</span>
+                                    </button>
+                                    <button class="attachment-option" onclick="sendQuickReplyPrompt()">
+                                        <i class="fas fa-bolt"></i>
+                                        <span>Quick Reply</span>
+                                    </button>
+                                    <button class="attachment-option" onclick="sendSecretMessagePrompt()">
+                                        <i class="fas fa-mask"></i>
+                                        <span>Secret Message</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Emoji Button -->
+                            <button class="icon-btn" onclick="toggleEmojiPicker()" title="Emoji">
+                                <i class="fas fa-smile"></i>
+                            </button>
+
+                            <!-- Message Input Textarea -->
+                            <textarea class="chat-input" id="messageInput" placeholder="Type a message..." rows="1"
+                                onkeypress="handleEnter(event)" oninput="handleTyping()"></textarea>
+
+                            <!-- Voice Recording UI -->
+                            <div class="voice-recording" id="voiceRecording">
+                                <div class="voice-wave">
+                                    <div class="voice-bar"></div>
+                                    <div class="voice-bar"></div>
+                                    <div class="voice-bar"></div>
+                                    <div class="voice-bar"></div>
+                                </div>
+                                <span id="recordingTime">0:00</span>
+                                <button class="icon-btn stop-recording-btn" onclick="stopRecording()"
+                                    title="Stop Recording">
+                                    <i class="fas fa-stop"></i>
+                                </button>
+                            </div>
+
+                            <!-- Voice Message Button -->
+                            <button class="icon-btn" onclick="startVoiceRecording()" id="voiceBtn"
+                                title="Voice Message">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+
+                            <!-- Send Message Button -->
+                            <button class="send-btn" onclick="sendMessage()" title="Send">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="profileTitle">Edit Profile</h2>
+                <button class="close-modal" onclick="closeModal('profileModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="profile-picture-upload">
+                <div class="profile-preview" id="profilePreview"
+                    onclick="document.getElementById('profilePicInput').click()">
+                    <i class="fas fa-user"></i>
+                </div>
+                <input type="file" id="profilePicInput" accept="image/*" style="display: none;"
+                    onchange="handleProfilePicture(event)">
+                <button class="upload-btn" onclick="document.getElementById('profilePicInput').click()">
+                    <i class="fas fa-camera"></i> Upload Photo
+                </button>
+            </div>
+            <div class="input-group">
+                <label for="profileName" id="profileNameLabel">Display Name</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="profileName" placeholder="Enter your name">
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="profileStatus" id="profileStatusLabel">Status Message</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-comment"></i>
+                    <input type="text" id="profileStatus" placeholder="Hey there! I'm using Kalima">
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="saveProfile()">
+                <i class="fas fa-save"></i> Save Profile
+            </button>
+        </div>
+    </div>
+
+    <!-- Add Contact Modal -->
+    <div id="addContactModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="addContactTitle">Add New Contact</h2>
+                <button class="close-modal" onclick="closeModal('addContactModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="input-group">
+                <label for="contactPhone" id="contactPhoneLabel">Contact Email</label>
+                <div class="input-wrapper">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="contactEmail" placeholder="friend@example.com" required>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="addContact()">
+                <i class="fas fa-user-plus"></i> Add Contact
+            </button>
+        </div>
+    </div>
+
+    <!-- Create Group Modal -->
+    <div id="createGroupModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Create New Group</h2>
+                <button class="close-modal" onclick="closeModal('createGroupModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="input-group">
+                <label for="groupNameInput">Group Name</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-users"></i>
+                    <input type="text" id="groupNameInput" placeholder="My Awesome Group">
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Add Members (select from contacts)</label>
+                <div id="groupMembersSelection" class="member-selection-list">
+                    <!-- Contacts will be loaded here for selection -->
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="createGroup()">
+                <i class="fas fa-plus-circle"></i> Create Group
+            </button>
+        </div>
+    </div>
+
+    <!-- Create Community Modal -->
+    <div id="createCommunityModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Create New Community</h2>
+                <button class="close-modal" onclick="closeModal('createCommunityModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="input-group">
+                <label for="communityNameInput">Community Name</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-globe"></i>
+                    <input type="text" id="communityNameInput" placeholder="My Awesome Community">
+                </div>
+            </div>
+            <div class="input-group">
+                <label for="communityDescription">Community Description</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-info-circle"></i>
+                    <textarea id="communityDescription" placeholder="Describe your community..."></textarea>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Add Members (select from contacts)</label>
+                <div id="communityMembersSelection" class="member-selection-list">
+                    <!-- Contacts will be loaded here for selection -->
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="createCommunity()">
+                <i class="fas fa-plus-circle"></i> Create Community
+            </button>
+        </div>
+    </div>
+
+    <!-- Chat Wallpaper Picker Modal -->
+    <div id="wallpaperPickerModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2 class="modal-title">Change Chat Wallpaper</h2>
+                <button class="close-modal" onclick="closeModal('wallpaperPickerModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="chat-wallpaper-preview" id="wallpaperPreview"></div>
+            <div class="wallpaper-options" id="wallpaperOptions">
+                <!-- Wallpaper options will be dynamically loaded -->
+            </div>
+            <button class="btn btn-secondary" onclick="removeChatWallpaper()" style="margin-top: 16px; width: 100%;">
+                <i class="fas fa-times"></i> Remove Wallpaper
+            </button>
+        </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div id="settingsPanel" class="settings-panel">
+        <div class="modal-header">
+            <h2 class="modal-title" id="settingsTitle">Settings</h2>
+            <button class="close-modal" onclick="toggleSettings()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="settings-content">
+            <div class="settings-section">
+                <h3><i class="fas fa-palette"></i> Appearance</h3>
+                <div class="setting-item">
+                    <span>Show Theme Colors</span>
+                    <button class="btn btn-secondary" onclick="toggleThemeGrid()">
+                        <i class="fas fa-palette"></i> Themes
+                    </button>
+                </div>
+                <div class="theme-grid-container hidden" id="themeGridContainer">
+                    <div class="theme-grid" id="themeGrid"></div>
+                </div>
+                <div class="setting-item">
+                    <span>Auto Night Mode</span>
+                    <div class="toggle-switch" id="autoNightModeToggle" onclick="toggleSetting('autoNightMode')"></div>
+                </div>
+                <div class="setting-item">
+                    <span>Compact Mode</span>
+                    <div class="toggle-switch" id="compactModeToggle" onclick="toggleSetting('compactMode')"></div>
+                </div>
+                <div class="setting-item">
+                    <span>Change Font Size</span>
+                    <select onchange="changeFontSize(this.value)" class="settings-select">
+                        <option value="14">Small</option>
+                        <option value="16" selected>Medium</option>
+                        <option value="18">Large</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3><i class="fas fa-bell"></i> Notifications</h3>
+                <div class="setting-item">
+                    <span>Sound Notifications</span>
+                    <div class="toggle-switch" id="soundToggle" onclick="toggleSetting('sound')"></div>
+                </div>
+                <div class="setting-item">
+                    <span>Desktop Notifications</span>
+                    <div class="toggle-switch" id="desktopToggle" onclick="toggleSetting('desktop')"></div>
+                </div>
+                <div class="setting-item">
+                    <span>Custom Notification Sound</span>
+                    <button class="icon-btn small-icon-btn" onclick="setCustomNotificationSound()">
+                        <i class="fas fa-music"></i>
+                    </button>
+                </div>
+                <div class="setting-item">
+                    <span>Notification Preview</span>
+                    <div class="toggle-switch" id="notificationPreviewToggle"
+                        onclick="toggleSetting('notificationPreview')"></div>
+                </div>
+                <div class="setting-item">
+                    <span>Vibrate on Notification</span>
+                    <div class="toggle-switch" id="vibrateToggle" onclick="toggleSetting('vibrate')"></div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3><i class="fas fa-shield-alt"></i> Privacy & Security</h3>
+                <div class="setting-item">
+                    <span>Read Receipts</span>
+                    <div class="toggle-switch" id="readToggle" onclick="toggleSetting('read')"></div>
+                </div>
+
+
+                <div class="setting-item">
+                    <span>App Lock (Passcode/Biometric)</span>
+                    <div class="toggle-switch" id="appLockToggle" onclick="toggleSetting('appLock')"></div>
+                </div>
+                <div class="setting-item">
+                    <span>Screenshot Protection</span>
+                    <div class="toggle-switch" id="screenshotProtectionToggle"
+                        onclick="toggleSetting('screenshotProtection')"></div>
+                </div>
+
+
+            <div class="settings-section">
+                <h3><i class="fas fa-comments"></i> Chat Settings</h3>
+
+                <div class="setting-item">
+                    <span>Message Preview</span>
+                    <div class="toggle-switch" id="messagePreviewToggle" onclick="toggleSetting('messagePreview')">
+                    </div>
+                </div>
+                <div class="setting-item">
+                    <span>Enter to Send</span>
+                    <div class="toggle-switch" id="enterSendToggle" onclick="toggleSetting('enterSend')"></div>
+                </div>
+
+                <div class="setting-item">
+                    <span>Auto-Delete Old Messages</span>
+                    <div class="toggle-switch" id="autoDeleteOldMessagesToggle"
+                        onclick="toggleSetting('autoDeleteOldMessages')"></div>
+                </div>
+                <div class="setting-item">
+                    <span>Read Aloud Messages</span>
+                    <div class="toggle-switch" id="readAloudToggle" onclick="toggleSetting('readAloud')"></div>
+                </div>
+                <div class="setting-item">
+                    <span>Read Later</span>
+                    <div class="toggle-switch" id="readLaterToggle" onclick="toggleSetting('readLater')"></div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3><i class="fas fa-tools"></i> Advanced Features</h3>
+
+
+
+                <div class="setting-item">
+                    <span>Export All Data</span>
+                    <button class="btn btn-secondary" onclick="exportAllData()">
+                        <i class="fas fa-download"></i> Export
+                    </button>
+                </div>
+                <div class="setting-item">
+                    <span>Import Chat History</span>
+                    <button class="btn btn-secondary" onclick="importChatHistory()">
+                        <i class="fas fa-upload"></i> Import
+                    </button>
+                </div>
+
+                <div class="setting-item">
+                    <span>Feedback & Support</span>
+                    <a href="supports.html" class="btn btn-secondary">
+                        <i class="fas fa-headset"></i> Send
+                    </a>
+                </div>
+                <div class="setting-item">
+                    <span>About Kalima</span>
+                    <button class="btn btn-secondary" onclick="openAboutModal()">
+                        <i class="fas fa-info-circle"></i> Details
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="notificationToast" class="notification-toast">
+        <div class="toast-icon" id="toastIcon"></div>
+        <div id="toastContent"></div>
+    </div>
+
+    <!-- Hidden File Inputs -->
+    <input type="file" id="imageInput" accept="image/*" style="display: none;"
+        onchange="handleFileUpload(event, 'image')">
+    <input type="file" id="videoInput" accept="video/*" style="display: none;"
+        onchange="handleFileUpload(event, 'video')">
+    <input type="file" id="audioFileInput" accept="audio/*" style="display: none;"
+        onchange="handleFileUpload(event, 'audio')">
+    <input type="file" id="documentInput" accept=".pdf,.doc,.docx,.txt,.xlsx,.pptx" style="display: none;"
+        onchange="handleFileUpload(event, 'document')">
+    <input type="file" id="wallpaperInput" accept="image/*" style="display: none;"
+        onchange="handleWallpaperUpload(event)">
+
+    <!-- Firebase SDK (official CDN) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js" defer></script>
+    <!-- Main Application Logic -->
+    <script src="backend/database/database.js" defer></script>
+    <script src="backend/lib/global_variables.js" defer></script>
+    <script src="backend/lib/initialization_auth.js" defer></script>
+    <script src="backend/lib/contacts_groups.js" defer></script>
+    <script src="backend/lib/chat.js" defer></script>
+    <script src="backend/lib/utility_functions.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/enhancements.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

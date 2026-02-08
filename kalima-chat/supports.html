@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalima - Technical Support</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/supports.css">
+    <script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@^1/index.js"></script>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fas fa-headset"></i> Kalima Support</h1>
+        <p>We're here to help you with any questions or issues</p>
+    </div>
+
+    <div class="container">
+        <div class="support-card">
+            <div class="section-title">
+                <i class="fas fa-paper-plane"></i>
+                Submit a Support Request
+            </div>
+
+            <div id="alertBox" class="alert">
+                <i class="fas fa-check-circle"></i>
+                <span id="alertMessage"></span>
+            </div>
+
+            <form id="supportForm">
+                <div class="form-group">
+                    <label for="name">Full Name <span class="required">*</span></label>
+                    <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address <span class="required">*</span></label>
+                    <input type="email" id="email" class="form-control" placeholder="your@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="+962 XX XXX XXXX">
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Issue Category <span class="required">*</span></label>
+                    <select id="category" class="form-control" required>
+                        <option value="">Select a category</option>
+                        <option value="account">Account Issues</option>
+                        <option value="messaging">Messaging Problems</option>
+                        <option value="calls">Audio/Video Calls</option>
+                        <option value="groups">Group Management</option>
+                        <option value="notifications">Notifications</option>
+                        <option value="privacy">Privacy & Security</option>
+                        <option value="technical">Technical Issues</option>
+                        <option value="feature">Feature Request</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="priority">Priority Level <span class="required">*</span></label>
+                    <select id="priority" class="form-control" required>
+                        <option value="">Select priority</option>
+                        <option value="low">Low - General inquiry</option>
+                        <option value="medium">Medium - Issue affecting usage</option>
+                        <option value="high">High - Critical problem</option>
+                        <option value="urgent">Urgent - Service unavailable</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject <span class="required">*</span></label>
+                    <input type="text" id="subject" class="form-control" placeholder="Brief description of your issue"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Detailed Description <span class="required">*</span></label>
+                    <textarea id="message" class="form-control"
+                        placeholder="Please provide as much detail as possible about your issue..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Submit Support Request</span>
+                    <div class="spinner"></div>
+                </button>
+            </form>
+        </div>
+
+        <div class="support-card faq-section">
+            <div class="section-title">
+                <i class="fas fa-question-circle"></i>
+                Frequently Asked Questions
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How do I reset my password?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Go to the login screen, click "Forgot Password", and enter your email address. You'll receive a
+                    password reset link within minutes.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Why aren't I receiving notifications?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Check your device settings to ensure notifications are enabled for Kalima. Also verify your in-app
+                    notification settings under Settings > Notifications.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How do I create a group chat?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Click the "Create Group" button in the sidebar, give your group a name, select members from your
+                    contacts, and click "Create Group".
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Is my data secure and encrypted?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Yes! All messages in Kalima are protected with end-to-end encryption by default, ensuring only you
+                    and your recipients can read them.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How do I delete my account?</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+                <div class="faq-answer">
+                    Please contact our support team with your account deletion request. We'll process it within 24-48
+                    hours and permanently remove all your data.
+                </div>
+            </div>
+        </div>
+
+        <div class="support-card">
+            <div class="section-title">
+                <i class="fas fa-phone-alt"></i>
+                Other Ways to Reach Us
+            </div>
+            <div class="contact-info">
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email Support</h3>
+                    <a href="mailto:support@kalima.com">support@kalima.com</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fab fa-facebook"></i>
+                    <h3>Facebook</h3>
+                    <a href="https://web.facebook.com/profile.php?id=61576236226979" target="_blank">Visit our page</a>
+                </div>
+                <div class="contact-card">
+                    <i class="fab fa-instagram"></i>
+                    <h3>Instagram</h3>
+                    <a href="https://www.instagram.com/engineer_farouq_almaali" target="_blank">@kalima_app</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 Kalima - Connect & Communicate. All rights reserved.</p>
+        <p>Developed by <a href="https://engineer-farouq.kesug.com/" style="color: var(--primary);">BYTEMASTER</a>
+        </p>
+    </div>
+    <div id="hellomesage" class="nessagebox"></div>
+    <!-- Firebase SDK (official CDN) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-storage-compat.js" defer></script>
+    <script src="js/supports.js" defer></script>
+    <audio id="messageSound" src="assets/audio/click.mp3"></audio>
+    <script src="backend/database/database.js" defer></script>
+</body>
+</html>
